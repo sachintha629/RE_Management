@@ -1,0 +1,24 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archives & LMS staging outputs
+*.zip
+LMS_Dropbox1_Staging/
+
+# Logs
+*.log
+
+# Laravel environment & dependencies
+real-estate-app/.env
+real-estate-app/.env.backup
+real-estate-app/.env.production
+real-estate-app/vendor/
+real-estate-app/node_modules/
+real-estate-app/public/storage
+real-estate-app/public/build/
+real-estate-app/public/hot
+real-estate-app/.phpunit.cache/
+real-estate-app/.phpunit.result.cache
