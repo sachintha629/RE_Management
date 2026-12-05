@@ -129,7 +129,7 @@
             <div>
                 <div class="footer-brand">CeylonNest Real Estate</div>
                 <div style="font-size:0.83rem; margin-top:4px; opacity:0.75;">
-                    Secure Real Estate Listing Management Platform &bull; Built with Laravel {{ app()->version() }}
+                    Secure Real Estate Listing Management Platform
                 </div>
             </div>
             <div class="footer-links">
