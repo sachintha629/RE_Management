@@ -52,13 +52,11 @@
                 View Details
             </a>
 
-            @can('update', $property)
+            @if ($isOwner)
                 <a href="{{ route('properties.edit', $property) }}" class="btn btn-forest btn-sm">
                     Edit
                 </a>
-            @endcan
 
-            @can('delete', $property)
                 <form
                     method="POST"
                     action="{{ route('properties.destroy', $property) }}"
@@ -70,7 +68,7 @@
                     @method('DELETE')
                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                 </form>
-            @endcan
+            @endif
         </div>
     </div>
 </article>

@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Auth\LoginRequest;
-use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,7 +12,7 @@ use Illuminate\View\View;
 class AuthController extends Controller
 {
     /**
-     * Display the registration page for new users.
+     * Show the user registration form.
      */
     public function showRegister(): View
     {
@@ -22,15 +20,22 @@ class AuthController extends Controller
     }
 
     /**
-     * Handle new user registration with input validation and Bcrypt password hashing.
+     * Validate input, hash the password, create the user, and log them in.
      */
-    public function register(RegisterRequest $request): RedirectResponse
+    public function register(Request $request): RedirectResponse
     {
-        $validated = $request->validated();
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:120'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'email.unique' => 'An account with this email address is already registered.',
+            'password.confirmed' => 'The password confirmation does not match.',
+        ]);
 
         $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
+            'name' => trim($validated['name']),
+            'email' => strtolower(trim($validated['email'])),
             'password' => Hash::make($validated['password']),
         ]);
 
@@ -43,7 +48,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Display the login page for registered users.
+     * Show the login form.
      */
     public function showLogin(): View
     {
@@ -51,21 +56,32 @@ class AuthController extends Controller
     }
 
     /**
-     * Validate credentials and establish an authenticated session.
+     * Validate login credentials and start an authenticated session.
      */
-    public function login(LoginRequest $request): RedirectResponse
+    public function login(Request $request): RedirectResponse
     {
-        $request->authenticate();
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
 
-        $request->session()->regenerate();
+        $credentials['email'] = strtolower(trim($credentials['email']));
 
-        return redirect()
-            ->intended(route('properties.index'))
-            ->with('status', 'Welcome back, ' . $request->user()->name . '!');
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+
+            return redirect()
+                ->intended(route('properties.index'))
+                ->with('status', 'Welcome back, ' . Auth::user()->name . '!');
+        }
+
+        return back()
+            ->withErrors(['email' => 'Invalid email address or password. Please try again.'])
+            ->onlyInput('email');
     }
 
     /**
-     * Terminate the current authentication session and invalidate CSRF token.
+     * Log the user out and clear the current session.
      */
     public function logout(Request $request): RedirectResponse
     {

@@ -14,6 +14,23 @@ class RealEstateManagementTest extends TestCase
 {
     use RefreshDatabase;
 
+    private function createPropertyFor(User $user, array $overrides = []): Property
+    {
+        return $user->properties()->create(array_merge([
+            'title' => 'Sample Colombo Courtyard House',
+            'property_type' => 'House',
+            'property_image' => 'properties/sample-villa.jpg',
+            'description' => 'Spacious modern residence with landscaped garden, parking, and clear deed.',
+            'location' => '42 Barnes Place, Colombo 07',
+            'price' => 45000000,
+            'contact_number' => '+94 77 412 8890',
+            'listing_date' => '2026-11-15',
+            'bedrooms' => 3,
+            'bathrooms' => 2,
+            'area_sqft' => 2400,
+        ], $overrides));
+    }
+
     public function test_new_user_can_register_and_password_is_hashed(): void
     {
         $response = $this->post('/register', [
@@ -54,7 +71,6 @@ class RealEstateManagementTest extends TestCase
             'password' => Hash::make('CorrectHorse88'),
         ]);
 
-        // Invalid password attempt
         $badResponse = $this->from('/login')->post('/login', [
             'email' => 'member@example.com',
             'password' => 'WrongPassword99',
@@ -64,7 +80,6 @@ class RealEstateManagementTest extends TestCase
         $badResponse->assertSessionHasErrors('email');
         $this->assertGuest();
 
-        // Valid login attempt
         $goodResponse = $this->post('/login', [
             'email' => 'member@example.com',
             'password' => 'CorrectHorse88',
@@ -90,7 +105,8 @@ class RealEstateManagementTest extends TestCase
 
     public function test_unauthenticated_users_cannot_access_protected_routes(): void
     {
-        $property = Property::factory()->create();
+        $owner = User::factory()->create();
+        $property = $this->createPropertyFor($owner);
 
         $this->get('/properties')->assertRedirect(route('login'));
         $this->get('/my-listings')->assertRedirect(route('login'));
@@ -109,15 +125,11 @@ class RealEstateManagementTest extends TestCase
         $owner = User::factory()->create();
         $otherUser = User::factory()->create();
 
-        $tempImage = tempnam(sys_get_temp_dir(), 'prop_') . '.jpg';
-        copy(database_path('seeders/assets/sample-villa.jpg'), $tempImage);
-        $uploadedPhoto = new UploadedFile($tempImage, 'oceanfront.jpg', 'image/jpeg', null, true);
-
         $response = $this->actingAs($owner)->post('/properties', [
-            'user_id' => $otherUser->id, // Attempted mass-assignment injection must be ignored
+            'user_id' => $otherUser->id,
             'title' => 'Mount Lavinia Oceanfront Residence',
             'property_type' => 'House',
-            'property_image' => $uploadedPhoto,
+            'property_image' => UploadedFile::fake()->image('oceanfront.jpg', 800, 600),
             'description' => 'Spacious four-bedroom coastal residence with direct sunset views over the Indian Ocean and landscaped garden.',
             'location' => '14 Hotel Road, Mount Lavinia',
             'price' => 82500000,
@@ -140,14 +152,8 @@ class RealEstateManagementTest extends TestCase
         $alice = User::factory()->create(['name' => 'Alice Perera']);
         $bob = User::factory()->create(['name' => 'Bob Fernando']);
 
-        Property::factory()->create([
-            'user_id' => $alice->id,
-            'title' => 'Alice Kandy Villa',
-        ]);
-        Property::factory()->create([
-            'user_id' => $bob->id,
-            'title' => 'Bob Galle Apartment',
-        ]);
+        $this->createPropertyFor($alice, ['title' => 'Alice Kandy Villa']);
+        $this->createPropertyFor($bob, ['title' => 'Bob Galle Apartment']);
 
         $allResponse = $this->actingAs($alice)->get('/properties');
         $allResponse->assertOk();
@@ -164,8 +170,7 @@ class RealEstateManagementTest extends TestCase
     public function test_owner_can_update_and_delete_own_property_listing(): void
     {
         $owner = User::factory()->create();
-        $property = Property::factory()->create([
-            'user_id' => $owner->id,
+        $property = $this->createPropertyFor($owner, [
             'title' => 'Original Kotte House',
             'price' => 42000000,
         ]);
@@ -200,8 +205,7 @@ class RealEstateManagementTest extends TestCase
         $owner = User::factory()->create();
         $intruder = User::factory()->create();
 
-        $property = Property::factory()->create([
-            'user_id' => $owner->id,
+        $property = $this->createPropertyFor($owner, [
             'title' => 'Protected Colombo Penthouse',
         ]);
 

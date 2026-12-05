@@ -2,13 +2,13 @@
 
 **EEI3347 Web Technology — Mini Project 2026** (The Open University of Sri Lanka)
 
-A dynamic, database-driven real estate listing management platform built with **Laravel 12** and **MySQL / MariaDB**. Registered users can register, log in securely, publish property advertisements with images, browse **All Listings** across all members, and manage (edit/delete) only their own listings via **My Listings** and Laravel Policy authorization.
+A clean, beginner-friendly, database-driven real estate listing management platform built with **Laravel 12** and **MySQL / MariaDB**. Registered users can sign up, log in securely, publish property advertisements with images, browse **All Listings** across all members, and manage (edit/delete) only their own listings from **My Listings**.
 
 ---
 
 ## Repository Contents
 
-- `real-estate-app/` — Complete Laravel 12 application source code
+- `real-estate-app/` — Complete Laravel 12 MVC source code
 - `re_management_db.sql` — Exported MySQL/MariaDB database schema and seeded sample data
 - `PROJECT_REPORT_GUIDE.md` — System architecture, ER diagram, security checklist, and test matrix
 - `start-website.bat` — One-click Windows launcher for local XAMPP environment
@@ -16,22 +16,21 @@ A dynamic, database-driven real estate listing management platform built with **
 
 ---
 
-## Key Features & Security
+## Key Features & Beginner-Friendly Architecture
 
-- **Authentication & Sessions**: User registration (`Hash::make()` Bcrypt with `BCRYPT_ROUNDS=12`), unique email check, login throttling (5 attempts/min), session regeneration, logout invalidation, and back-history cache prevention (`PreventBackHistory`).
-- **Property Listing Management (CRUD)**:
-  - **Create Listing** (`/properties/create`): Title, property category, validated image upload (`jpg, jpeg, png, webp` max 5 MB), description, location/address, LKR price, contact number, listing date, and optional specs.
-  - **All Listings** (`/properties`): Browse all users' listings with keyword search, property type filter, price range filter, sorting, and publisher attribution.
-  - **My Listings** (`/my-listings`): Manage only properties published by the currently logged-in user.
-  - **Update & Delete**: Protected by `PropertyPolicy` (`HTTP 403` on unauthorized cross-user access) and an accessible confirmation modal before deletion.
-- **Database Design**: One-to-many `users` → `properties` Eloquent relationship with foreign key cascade.
+- **Standard Laravel MVC Structure**:
+  - `routes/web.php`: Uses built-in `guest` and `auth` middleware groups plus `Route::resource('properties', PropertyController::class)`.
+  - `app/Http/Controllers/AuthController.php`: Handles registration, login, and logout using `$request->validate()`, `Hash::make()`, `Auth::attempt()`, and `$request->session()->invalidate()`.
+  - `app/Http/Controllers/PropertyController.php`: Handles CRUD (`index`, `myListings`, `create`, `store`, `show`, `edit`, `update`, `destroy`) with `$request->validate()` and simple owner verification (`abort(403)` if `$property->user_id !== auth()->id()`).
+  - `app/Models/User.php` & `app/Models/Property.php`: Clean One-to-Many Eloquent relationship (`hasMany` / `belongsTo`) with `$fillable` mass-assignment protection.
+  - `resources/views/`: Clean Blade templates with `{{ ... }}` XSS auto-escaping and `@csrf` tokens.
 
 ---
 
 ## Local Setup Instructions
 
 1. **Database**:
-   - Start MySQL/MariaDB (configured on port `3307` in XAMPP or update `DB_PORT` in `.env`).
+   - Start MySQL/MariaDB (configured on port `3307` in XAMPP, or update `DB_PORT` in `.env`).
    - Either import `re_management_db.sql`, or create an empty database `re_management_db` and run migrations + seeders below.
 
 2. **Install Dependencies & Configure**:

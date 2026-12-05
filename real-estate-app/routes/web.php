@@ -5,19 +5,11 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PropertyController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Public Landing Page
-|--------------------------------------------------------------------------
-*/
+// Public welcome page
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-/*
-|--------------------------------------------------------------------------
-| Guest Authentication Routes (Registration & Login)
-|--------------------------------------------------------------------------
-*/
-Route::middleware(['guest', 'nocache'])->group(function () {
+// Routes only for guests (not logged in)
+Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.perform');
 
@@ -25,26 +17,16 @@ Route::middleware(['guest', 'nocache'])->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('login.perform');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Authenticated & Protected Real Estate Routes
-|--------------------------------------------------------------------------
-*/
-Route::middleware(['auth', 'nocache'])->group(function () {
+// Protected routes only for logged-in users
+Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // View My Listings (Section 2.6)
+    // Separate page showing only the logged-in user's listings
     Route::get('/my-listings', [PropertyController::class, 'myListings'])->name('properties.my');
 
-    // Real Estate Listings CRUD (Sections 2.4, 2.5, 2.7, 2.8)
-    Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
-    Route::get('/properties/create', [PropertyController::class, 'create'])->name('properties.create');
-    Route::post('/properties', [PropertyController::class, 'store'])->name('properties.store');
-    Route::get('/properties/{property}', [PropertyController::class, 'show'])->name('properties.show');
-    Route::get('/properties/{property}/edit', [PropertyController::class, 'edit'])->name('properties.edit');
-    Route::put('/properties/{property}', [PropertyController::class, 'update'])->name('properties.update');
-    Route::delete('/properties/{property}', [PropertyController::class, 'destroy'])->name('properties.destroy');
+    // Standard Laravel CRUD resource routes for properties (index, create, store, show, edit, update, destroy)
+    Route::resource('properties', PropertyController::class);
 
-    // Resilient image fallback endpoint
+    // Fallback route to display property images even if storage symlink is missing
     Route::get('/properties/{property}/image', [PropertyController::class, 'image'])->name('properties.image');
 });

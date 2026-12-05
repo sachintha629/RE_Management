@@ -122,7 +122,7 @@
                         </a>
                     </div>
 
-                    @can('update', $property)
+                    @if ((int) auth()->id() === (int) $property->user_id)
                         <div class="owner-panel">
                             <h3>Manage Your Advertisement</h3>
                             <p>Because you published this listing, you can update its details or remove it from the marketplace.</p>
@@ -131,24 +131,22 @@
                                     Edit Listing
                                 </a>
 
-                                @can('delete', $property)
-                                    <form
-                                        method="POST"
-                                        action="{{ route('properties.destroy', $property) }}"
-                                        data-delete-form
-                                        data-property-title="{{ $property->title }}"
-                                        style="margin:0;"
-                                    >
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm">
-                                            Delete Listing
-                                        </button>
-                                    </form>
-                                @endcan
+                                <form
+                                    method="POST"
+                                    action="{{ route('properties.destroy', $property) }}"
+                                    data-delete-form
+                                    data-property-title="{{ $property->title }}"
+                                    style="margin:0;"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        Delete Listing
+                                    </button>
+                                </form>
                             </div>
                         </div>
-                    @endcan
+                    @endif
                 </aside>
             </div>
 

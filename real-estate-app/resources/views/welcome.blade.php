@@ -53,7 +53,7 @@
                 <div class="hero-floating-card">
                     <div class="badge badge-clay" style="margin-bottom:6px;">Verified Ownership</div>
                     <div style="font-weight:700; color:var(--bg-forest); font-size:0.96rem;">
-                        Role &amp; Policy Protected Listings
+                        Owner-Protected Property Listings
                     </div>
                     <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">
                         Every member views the full marketplace while managing strictly their own published listings.
@@ -69,7 +69,7 @@
                 <div>
                     <h2 class="section-title">Designed for Clarity, Built for Security</h2>
                     <p class="section-subtitle">
-                        Engineered on Laravel with end-to-end validation, Bcrypt hashing, CSRF protection, and Eloquent ownership policies.
+                        Built with Laravel validation, Bcrypt password hashing, CSRF protection, and strict ownership access control.
                     </p>
                 </div>
                 @guest
@@ -86,7 +86,7 @@
                     </div>
                     <h3>Protected Member Accounts</h3>
                     <p>
-                        Unique email verification checks, Laravel Bcrypt password hashing, brute-force login throttling, and strict session invalidation on logout.
+                        Unique email checks, Laravel Bcrypt password hashing, protected auth routes, and clean session invalidation on logout.
                     </p>
                 </div>
 

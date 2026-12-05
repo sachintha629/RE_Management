@@ -18,7 +18,7 @@
                     </p>
                 </div>
                 <div class="auth-visual-content" style="font-size:0.82rem; color:rgba(255,255,255,0.75);">
-                    Session fixation protection &amp; rate-limited credential verification enabled.
+                    Protected with Laravel session regeneration &amp; CSRF security.
                 </div>
             </div>
 
