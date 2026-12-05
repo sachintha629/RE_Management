@@ -39,20 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Demo account quick-fill on Login page
-    document.querySelectorAll('[data-demo-email]').forEach((pill) => {
-        pill.addEventListener('click', () => {
-            const emailInput = document.getElementById('email');
-            const passInput = document.getElementById('password');
-            if (emailInput && passInput) {
-                emailInput.value = pill.getAttribute('data-demo-email') || '';
-                passInput.value = pill.getAttribute('data-demo-password') || '';
-                emailInput.focus();
-            }
-        });
-    });
-
-    // 5. Live Property Image Upload Preview
+    // 4. Live Property Image Upload Preview
     const imageInput = document.querySelector('[data-image-input]');
     const previewContainer = document.querySelector('[data-image-preview-wrap]');
     const previewImg = document.querySelector('[data-image-preview]');

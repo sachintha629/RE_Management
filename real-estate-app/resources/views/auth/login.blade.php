@@ -87,23 +87,6 @@
                         Sign In to Marketplace
                     </button>
                 </form>
-
-                <div class="demo-accounts-box">
-                    <div style="font-weight:700; color:var(--bg-forest);">
-                        Sample Demo Publishers (Click to auto-fill &bull; Password: <code>Password@123</code>)
-                    </div>
-                    <div class="demo-pill-row">
-                        <button type="button" class="demo-pill" data-demo-email="kavindu@ceylonnest.lk" data-demo-password="Password@123">
-                            Kavindu Perera
-                        </button>
-                        <button type="button" class="demo-pill" data-demo-email="nethmi@ceylonnest.lk" data-demo-password="Password@123">
-                            Nethmi Jayawardena
-                        </button>
-                        <button type="button" class="demo-pill" data-demo-email="ashan@ceylonnest.lk" data-demo-password="Password@123">
-                            Ashan Fernando
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>

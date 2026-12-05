@@ -1189,38 +1189,6 @@ a {
     object-fit: cover;
 }
 
-.demo-accounts-box {
-    margin-top: 24px;
-    padding: 15px 16px;
-    background: var(--bg-canvas);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-md);
-    font-size: 0.82rem;
-}
-
-.demo-pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 8px;
-}
-
-.demo-pill {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-pill);
-    padding: 4px 11px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--bg-forest);
-}
-
-.demo-pill:hover {
-    border-color: var(--accent-clay);
-    color: var(--accent-clay);
-}
-
 /* ==========================================================================
    Empty State & Error Views
    ========================================================================== */

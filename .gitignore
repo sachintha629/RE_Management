@@ -4,9 +4,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Archives & LMS staging outputs
+# Archives, local notes & LMS staging outputs
 *.zip
 LMS_Dropbox1_Staging/
+demo-accounts.txt
 
 # Logs
 *.log
