@@ -93,7 +93,7 @@
                     </select>
                 </div>
 
-                <div style="display:flex; gap:8px;">
+                <div class="filter-actions">
                     <button type="submit" class="btn btn-forest">Filter</button>
                     @if (!empty(array_filter($filters)))
                         <a href="{{ route('properties.index') }}" class="btn btn-outline">Reset</a>

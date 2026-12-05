@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ asset('css/ceylonnest.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ceylonnest.css') }}?v=2">
 </head>
 <body>
     <header class="site-header">
@@ -61,7 +61,7 @@
 
                         <div class="user-pill" title="Signed in as {{ auth()->user()->email }}">
                             <span class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
-                            <span>{{ auth()->user()->name }}</span>
+                            <span class="user-pill-name">{{ auth()->user()->name }}</span>
                         </div>
 
                         <form method="POST" action="{{ route('logout') }}" style="margin:0;">
@@ -146,6 +146,6 @@
         </div>
     </footer>
 
-    <script src="{{ asset('js/ceylonnest.js') }}"></script>
+    <script src="{{ asset('js/ceylonnest.js') }}?v=2"></script>
 </body>
 </html>

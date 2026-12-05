@@ -10,6 +10,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const expanded = navCollapsible.classList.toggle('is-open');
             mobileToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
         });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024 && navCollapsible.classList.contains('is-open')) {
+                navCollapsible.classList.remove('is-open');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
     }
 
     // 2. Dismissible status flash banners

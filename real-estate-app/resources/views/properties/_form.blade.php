@@ -190,8 +190,7 @@
             name="property_image"
             accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
             data-image-input
-            class="input-control @error('property_image') is-invalid @enderror"
-            style="max-width:440px; margin:0 auto;"
+            class="input-control upload-file-input @error('property_image') is-invalid @enderror"
             {{ !$isEdit ? 'required' : '' }}
         >
         <div class="field-hint" data-image-meta style="margin-top:8px;">
@@ -214,7 +213,7 @@
     @enderror
 </div>
 
-<div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding-top:14px; border-top:1px solid var(--border-hairline); flex-wrap:wrap;">
+<div class="form-submit-row" style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding-top:14px; border-top:1px solid var(--border-hairline); flex-wrap:wrap;">
     <a href="{{ $isEdit ? route('properties.show', $property) : route('properties.index') }}" class="btn btn-outline">
         Cancel
     </a>

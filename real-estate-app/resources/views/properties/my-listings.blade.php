@@ -67,7 +67,7 @@
                     </select>
                 </div>
 
-                <div style="display:flex; gap:8px;">
+                <div class="filter-actions">
                     <button type="submit" class="btn btn-forest">Apply</button>
                     @if (!empty(array_filter($filters)))
                         <a href="{{ route('properties.my') }}" class="btn btn-outline">Reset</a>
