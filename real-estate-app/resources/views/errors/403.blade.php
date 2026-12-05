@@ -6,7 +6,7 @@
 <section class="auth-section">
     <div class="container">
         <div class="empty-state" style="border-style:solid;">
-            <span class="badge badge-clay">HTTP 403 &bull; Access Denied</span>
+            <span class="badge badge-clay">403 &bull; Access Denied</span>
             <h3>You do not have permission to modify this listing</h3>
             <p>
                 {{ $exception->getMessage() ?: 'For security reasons, CeylonNest strictly restricts editing and deleting advertisements to the original user who published them.' }}

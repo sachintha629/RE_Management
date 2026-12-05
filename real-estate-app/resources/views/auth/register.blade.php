@@ -18,7 +18,7 @@
                     </p>
                 </div>
                 <div class="auth-visual-content" style="font-size:0.82rem; color:rgba(255,255,255,0.75);">
-                    Protected with Bcrypt password hashing &amp; encrypted session tokens.
+                    Your personal details and password are kept safe and encrypted.
                 </div>
             </div>
 
@@ -88,7 +88,7 @@
                             >
                             <button type="button" class="password-toggle" data-toggle-password="password">Show</button>
                         </div>
-                        <div class="field-hint">Must contain at least 8 characters. Stored securely with Bcrypt hashing.</div>
+                        <div class="field-hint">Must contain at least 8 characters.</div>
                         @error('password')
                             <div class="field-error">{{ $message }}</div>
                         @enderror

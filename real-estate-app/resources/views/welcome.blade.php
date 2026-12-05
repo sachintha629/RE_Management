@@ -67,9 +67,9 @@
         <div class="container">
             <div class="section-heading">
                 <div>
-                    <h2 class="section-title">Designed for Clarity, Built for Security</h2>
+                    <h2 class="section-title">Designed for Simplicity, Built for Trust</h2>
                     <p class="section-subtitle">
-                        Built with Laravel validation, Bcrypt password hashing, CSRF protection, and strict ownership access control.
+                        Browse island-wide real estate advertisements with private member accounts and full control over your own listings.
                     </p>
                 </div>
                 @guest
@@ -84,9 +84,9 @@
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                         </svg>
                     </div>
-                    <h3>Protected Member Accounts</h3>
+                    <h3>Verified Member Accounts</h3>
                     <p>
-                        Unique email checks, Laravel Bcrypt password hashing, protected auth routes, and clean session invalidation on logout.
+                        Register with your email in seconds, sign in safely, and keep your personal listings private and protected.
                     </p>
                 </div>
 
