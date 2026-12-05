@@ -4,10 +4,12 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Archives, local notes & LMS staging outputs
+# Local-only notes, assignment brief, and submission archives
 *.zip
+Dropbox1_Submission/
 LMS_Dropbox1_Staging/
 demo-accounts.txt
+EEI3347 - Mini Project 2026.pdf
 
 # Logs
 *.log
